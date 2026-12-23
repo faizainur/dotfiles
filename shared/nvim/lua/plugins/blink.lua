@@ -17,6 +17,10 @@ return {
           "rafamadriz/friendly-snippets",
           config = function()
             require("luasnip.loaders.from_vscode").lazy_load()
+            -- Repo-local snippets (shared/nvim/snippets/<filetype>.json)
+            require("luasnip.loaders.from_vscode").lazy_load({
+              paths = { vim.fn.stdpath("config") .. "/snippets" },
+            })
           end,
         },
       },
